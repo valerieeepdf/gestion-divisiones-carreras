@@ -1,7 +1,11 @@
 package com.practica.uno.controller;
 
+import java.util.List;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -21,6 +25,18 @@ public class CarreraController {
 
     public CarreraController(CarreraService carreraService) {
         this.carreraService = carreraService;
+    }
+
+    // HU06: consultar carreras registradas con su division
+    @GetMapping
+    public List<CarreraResponse> listar() {
+        return carreraService.listar();
+    }
+
+    // HU06: consultar una carrera por id (404 si no existe)
+    @GetMapping("/{id:\\d+}")
+    public CarreraResponse buscarPorId(@PathVariable Long id) {
+        return carreraService.buscarPorId(id);
     }
 
     // HU05: registrar carrera -> 201 Created

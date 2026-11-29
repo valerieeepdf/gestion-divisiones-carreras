@@ -1,5 +1,7 @@
 package com.practica.uno.service;
 
+import java.util.List;
+
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -31,6 +33,23 @@ public class CarreraService {
         carrera.setVisible(request.getVisible() == null || request.getVisible());
         carrera.setDivision(buscarDivision(request.getDivisionId()));
         return toResponse(carreraRepository.save(carrera));
+    }
+
+    // HU06: consultar todas las carreras registradas
+    @Transactional(readOnly = true)
+    public List<CarreraResponse> listar() {
+        return carreraRepository.findAll().stream().map(this::toResponse).toList();
+    }
+
+    // HU06: consultar una carrera por su id
+    @Transactional(readOnly = true)
+    public CarreraResponse buscarPorId(Long id) {
+        return toResponse(buscarEntidad(id));
+    }
+
+    private Carrera buscarEntidad(Long id) {
+        return carreraRepository.findById(id)
+                .orElseThrow(() -> new RecursoNoEncontradoException("No existe la carrera con id " + id));
     }
 
     private Division buscarDivision(Long divisionId) {
