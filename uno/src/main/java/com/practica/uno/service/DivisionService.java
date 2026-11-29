@@ -46,6 +46,16 @@ public class DivisionService {
         return toResponse(buscarEntidad(id));
     }
 
+    // HU03: actualizar una division; al modificarse regresa a PENDIENTE de aprobacion
+    @Transactional
+    public DivisionResponse actualizar(Long id, DivisionRequest request) {
+        Division division = buscarEntidad(id);
+        division.setNombre(request.getNombre().trim());
+        division.setDescripcion(request.getDescripcion());
+        division.setEstado(buscarEstado(EstadoAprobacion.PENDIENTE));
+        return toResponse(divisionRepository.save(division));
+    }
+
     private Division buscarEntidad(Long id) {
         return divisionRepository.findById(id)
                 .orElseThrow(() -> new RecursoNoEncontradoException("No existe la division con id " + id));
