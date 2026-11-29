@@ -10,6 +10,8 @@ import com.practica.uno.dto.DivisionResponse;
 import com.practica.uno.entity.Division;
 import com.practica.uno.entity.EstadoAprobacion;
 import com.practica.uno.exception.RecursoNoEncontradoException;
+import com.practica.uno.exception.ReglaNegocioException;
+import com.practica.uno.repository.CarreraRepository;
 import com.practica.uno.repository.DivisionRepository;
 import com.practica.uno.repository.EstadoAprobacionRepository;
 
@@ -18,10 +20,13 @@ public class DivisionService {
 
     private final DivisionRepository divisionRepository;
     private final EstadoAprobacionRepository estadoRepository;
+    private final CarreraRepository carreraRepository;
 
-    public DivisionService(DivisionRepository divisionRepository, EstadoAprobacionRepository estadoRepository) {
+    public DivisionService(DivisionRepository divisionRepository, EstadoAprobacionRepository estadoRepository,
+            CarreraRepository carreraRepository) {
         this.divisionRepository = divisionRepository;
         this.estadoRepository = estadoRepository;
+        this.carreraRepository = carreraRepository;
     }
 
     // HU01: registrar una division; siempre inicia como PENDIENTE de aprobacion
@@ -56,10 +61,13 @@ public class DivisionService {
         return toResponse(divisionRepository.save(division));
     }
 
-    // HU04: eliminar una division
+    // HU04: eliminar una division; no se permite si tiene carreras asociadas
     @Transactional
     public void eliminar(Long id) {
         Division division = buscarEntidad(id);
+        if (carreraRepository.existsByDivisionId(id)) {
+            throw new ReglaNegocioException("No se puede eliminar la division porque tiene carreras asociadas");
+        }
         divisionRepository.delete(division);
     }
 
