@@ -13,8 +13,10 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.practica.uno.dto.DivisionInicioResponse;
 import com.practica.uno.dto.DivisionRequest;
 import com.practica.uno.dto.DivisionResponse;
+import com.practica.uno.service.CarreraService;
 import com.practica.uno.service.DivisionService;
 
 import jakarta.validation.Valid;
@@ -24,9 +26,17 @@ import jakarta.validation.Valid;
 public class DivisionController {
 
     private final DivisionService divisionService;
+    private final CarreraService carreraService;
 
-    public DivisionController(DivisionService divisionService) {
+    public DivisionController(DivisionService divisionService, CarreraService carreraService) {
         this.divisionService = divisionService;
+        this.carreraService = carreraService;
+    }
+
+    // HU10: informacion publica -> divisiones aprobadas con sus carreras visibles
+    @GetMapping("/inicio")
+    public List<DivisionInicioResponse> consultarInicio() {
+        return carreraService.consultarInicio();
     }
 
     // HU02: consultar divisiones registradas

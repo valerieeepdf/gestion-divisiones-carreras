@@ -1,14 +1,19 @@
 package com.practica.uno.service;
 
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.practica.uno.dto.CarreraRequest;
 import com.practica.uno.dto.CarreraResponse;
+import com.practica.uno.dto.DivisionInicioResponse;
 import com.practica.uno.entity.Carrera;
 import com.practica.uno.entity.Division;
+import com.practica.uno.entity.EstadoAprobacion;
 import com.practica.uno.exception.RecursoNoEncontradoException;
 import com.practica.uno.repository.CarreraRepository;
 import com.practica.uno.repository.DivisionRepository;
@@ -66,6 +71,27 @@ public class CarreraService {
         Carrera carrera = buscarEntidad(id);
         carrera.setVisible(visible);
         return toResponse(carreraRepository.save(carrera));
+    }
+
+    // HU10: divisiones APROBADAS que tienen al menos una carrera visible, con solo sus carreras visibles
+    @Transactional(readOnly = true)
+    public List<DivisionInicioResponse> consultarInicio() {
+        Map<Long, DivisionInicioResponse> divisiones = new LinkedHashMap<>();
+        for (Carrera carrera : carreraRepository
+                .findByVisibleTrueAndDivisionEstadoNombreOrderByDivisionIdAscIdAsc(EstadoAprobacion.APROBADO)) {
+            Division division = carrera.getDivision();
+            DivisionInicioResponse item = divisiones.computeIfAbsent(division.getId(), idDivision -> {
+                DivisionInicioResponse nueva = new DivisionInicioResponse();
+                nueva.setId(division.getId());
+                nueva.setNombre(division.getNombre());
+                nueva.setDescripcion(division.getDescripcion());
+                nueva.setEstado(division.getEstado().getNombre());
+                nueva.setCarreras(new ArrayList<>());
+                return nueva;
+            });
+            item.getCarreras().add(toResponse(carrera));
+        }
+        return new ArrayList<>(divisiones.values());
     }
 
     private Carrera buscarEntidad(Long id) {
