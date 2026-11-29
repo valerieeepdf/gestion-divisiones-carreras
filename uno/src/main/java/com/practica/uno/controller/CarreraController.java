@@ -5,6 +5,7 @@ import java.util.List;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -14,6 +15,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.practica.uno.dto.CarreraRequest;
 import com.practica.uno.dto.CarreraResponse;
+import com.practica.uno.dto.VisibilidadRequest;
 import com.practica.uno.service.CarreraService;
 
 import jakarta.validation.Valid;
@@ -50,5 +52,11 @@ public class CarreraController {
     @PutMapping("/{id:\\d+}")
     public CarreraResponse actualizar(@PathVariable Long id, @Valid @RequestBody CarreraRequest request) {
         return carreraService.actualizar(id, request);
+    }
+
+    // HU08: mostrar u ocultar carrera -> 200 OK
+    @PatchMapping("/{id:\\d+}/visibilidad")
+    public CarreraResponse cambiarVisibilidad(@PathVariable Long id, @Valid @RequestBody VisibilidadRequest request) {
+        return carreraService.cambiarVisibilidad(id, request.getVisible());
     }
 }

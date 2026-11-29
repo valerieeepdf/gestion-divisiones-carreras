@@ -60,6 +60,14 @@ public class CarreraService {
         return toResponse(carreraRepository.save(carrera));
     }
 
+    // HU08: mostrar u ocultar una carrera en la pagina de inicio
+    @Transactional
+    public CarreraResponse cambiarVisibilidad(Long id, boolean visible) {
+        Carrera carrera = buscarEntidad(id);
+        carrera.setVisible(visible);
+        return toResponse(carreraRepository.save(carrera));
+    }
+
     private Carrera buscarEntidad(Long id) {
         return carreraRepository.findById(id)
                 .orElseThrow(() -> new RecursoNoEncontradoException("No existe la carrera con id " + id));
