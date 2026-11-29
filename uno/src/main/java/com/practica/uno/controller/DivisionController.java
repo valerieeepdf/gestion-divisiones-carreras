@@ -4,6 +4,7 @@ import java.util.List;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -50,5 +51,12 @@ public class DivisionController {
     @PutMapping("/{id:\\d+}")
     public DivisionResponse actualizar(@PathVariable Long id, @Valid @RequestBody DivisionRequest request) {
         return divisionService.actualizar(id, request);
+    }
+
+    // HU04: eliminar division -> 204 No Content
+    @DeleteMapping("/{id:\\d+}")
+    public ResponseEntity<Void> eliminar(@PathVariable Long id) {
+        divisionService.eliminar(id);
+        return ResponseEntity.noContent().build();
     }
 }
