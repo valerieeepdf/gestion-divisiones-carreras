@@ -2,6 +2,7 @@ package com.practica.uno.service;
 
 import java.util.List;
 
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -69,6 +70,20 @@ public class DivisionService {
             throw new ReglaNegocioException("No se puede eliminar la division porque tiene carreras asociadas");
         }
         divisionRepository.delete(division);
+    }
+
+    // HU09: aprobar o rechazar una division
+    @Transactional
+    public DivisionResponse cambiarEstado(Long id, String estado) {
+        Division division = buscarEntidad(id);
+        division.setEstado(buscarEstado(estado));
+        return toResponse(divisionRepository.save(division));
+    }
+
+    // HU09: consultar los estados de aprobacion disponibles
+    @Transactional(readOnly = true)
+    public List<String> listarEstados() {
+        return estadoRepository.findAll(Sort.by("id")).stream().map(EstadoAprobacion::getNombre).toList();
     }
 
     private Division buscarEntidad(Long id) {
