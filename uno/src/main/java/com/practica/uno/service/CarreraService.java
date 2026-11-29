@@ -47,6 +47,19 @@ public class CarreraService {
         return toResponse(buscarEntidad(id));
     }
 
+    // HU07: actualizar los datos de una carrera (si no se envia visible, se conserva)
+    @Transactional
+    public CarreraResponse actualizar(Long id, CarreraRequest request) {
+        Carrera carrera = buscarEntidad(id);
+        carrera.setNombre(request.getNombre().trim());
+        carrera.setDescripcion(request.getDescripcion());
+        carrera.setDivision(buscarDivision(request.getDivisionId()));
+        if (request.getVisible() != null) {
+            carrera.setVisible(request.getVisible());
+        }
+        return toResponse(carreraRepository.save(carrera));
+    }
+
     private Carrera buscarEntidad(Long id) {
         return carreraRepository.findById(id)
                 .orElseThrow(() -> new RecursoNoEncontradoException("No existe la carrera con id " + id));
