@@ -1,5 +1,7 @@
 package com.practica.uno.service;
 
+import java.util.List;
+
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -30,6 +32,23 @@ public class DivisionService {
         division.setDescripcion(request.getDescripcion());
         division.setEstado(buscarEstado(EstadoAprobacion.PENDIENTE));
         return toResponse(divisionRepository.save(division));
+    }
+
+    // HU02: consultar todas las divisiones registradas
+    @Transactional(readOnly = true)
+    public List<DivisionResponse> listar() {
+        return divisionRepository.findAll().stream().map(this::toResponse).toList();
+    }
+
+    // HU02: consultar una division por su id
+    @Transactional(readOnly = true)
+    public DivisionResponse buscarPorId(Long id) {
+        return toResponse(buscarEntidad(id));
+    }
+
+    private Division buscarEntidad(Long id) {
+        return divisionRepository.findById(id)
+                .orElseThrow(() -> new RecursoNoEncontradoException("No existe la division con id " + id));
     }
 
     private EstadoAprobacion buscarEstado(String nombre) {

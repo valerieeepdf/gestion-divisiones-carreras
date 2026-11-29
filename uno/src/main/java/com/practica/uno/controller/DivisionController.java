@@ -1,7 +1,11 @@
 package com.practica.uno.controller;
 
+import java.util.List;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -21,6 +25,18 @@ public class DivisionController {
 
     public DivisionController(DivisionService divisionService) {
         this.divisionService = divisionService;
+    }
+
+    // HU02: consultar divisiones registradas
+    @GetMapping
+    public List<DivisionResponse> listar() {
+        return divisionService.listar();
+    }
+
+    // HU02: consultar una division por id (404 si no existe)
+    @GetMapping("/{id:\\d+}")
+    public DivisionResponse buscarPorId(@PathVariable Long id) {
+        return divisionService.buscarPorId(id);
     }
 
     // HU01: registrar division -> 201 Created
