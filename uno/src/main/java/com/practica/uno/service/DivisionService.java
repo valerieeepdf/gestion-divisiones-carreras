@@ -56,6 +56,13 @@ public class DivisionService {
         return toResponse(divisionRepository.save(division));
     }
 
+    // HU04: eliminar una division
+    @Transactional
+    public void eliminar(Long id) {
+        Division division = buscarEntidad(id);
+        divisionRepository.delete(division);
+    }
+
     private Division buscarEntidad(Long id) {
         return divisionRepository.findById(id)
                 .orElseThrow(() -> new RecursoNoEncontradoException("No existe la division con id " + id));
