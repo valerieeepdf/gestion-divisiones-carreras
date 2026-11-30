@@ -16,13 +16,26 @@ cd uno
 
 # Frontend (en otra terminal)
 cd front
-npm install
+npm ci
 npm start
 ```
 
 - API: http://localhost:8080/api
 - Consola H2: http://localhost:8080/h2-console (JDBC URL `jdbc:h2:mem:practicadb`, usuario `sa`)
 - Frontend: http://localhost:4200
+
+## Pantallas del frontend
+
+| Ruta | Perfil | Historias |
+|---|---|---|
+| `/` | Inicio: tarjetas Usuario, Secretario y Administrador | — |
+| `/usuario` | Usuario general: divisiones aprobadas con sus carreras visibles | HU10 |
+| `/secretario` | Secretario: aprobar o rechazar divisiones | HU09 |
+| `/admin/division` | Administrador: registrar, consultar, editar y eliminar divisiones | HU01–HU04 |
+| `/admin/carrera` | Administrador: registrar, consultar y editar carreras | HU05–HU07 |
+| `/admin/coordinador` | Panel de coordinador: agregar carreras y mostrarlas u ocultarlas | HU05, HU08 |
+
+Pruebas unitarias del frontend: `cd front` y `npx ng test --watch=false`
 
 ## Flujo de trabajo
 
