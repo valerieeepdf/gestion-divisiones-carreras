@@ -1,0 +1,44 @@
+<a routerLink="/admin/carrera" class="volver">← Carreras</a>
+
+<div class="panel">
+  <h1>Agregar carrera</h1>
+
+  @if (error()) {
+    <p class="aviso aviso-error" role="alert">{{ error() }}</p>
+  }
+
+  @if (cargado() && divisiones().length === 0) {
+    <p class="nota">
+      No hay divisiones registradas. Primero
+      <a routerLink="/admin/division/agregar">crea una división</a>.
+    </p>
+  }
+
+  <form class="formulario" (ngSubmit)="guardar()">
+    <label for="nombre">Nombre de la carrera:</label>
+    <input id="nombre" name="nombre" type="text" maxlength="150" required
+           placeholder="Nombre de la carrera" [(ngModel)]="nombre">
+
+    <label for="division">División:</label>
+    <select id="division" name="divisionId" required [(ngModel)]="divisionId">
+      <option [ngValue]="null" disabled>Selecciona una división</option>
+      @for (d of divisiones(); track d.id) {
+        <option [ngValue]="d.id">{{ etiquetaDivision(d) }}</option>
+      }
+    </select>
+
+    <label for="descripcion">Descripción (opcional):</label>
+    <textarea id="descripcion" name="descripcion" maxlength="500" [(ngModel)]="descripcion"></textarea>
+
+    <label class="casilla">
+      <input type="checkbox" name="visible" [(ngModel)]="visible">
+      Mostrar en la página de inicio
+    </label>
+
+    <div class="acciones">
+      <button type="submit" class="boton"
+              [disabled]="guardando() || !nombre.trim() || divisionId === null">Agregar carrera</button>
+      <a class="boton boton-secundario" routerLink="/admin/carrera">Cancelar</a>
+    </div>
+  </form>
+</div>

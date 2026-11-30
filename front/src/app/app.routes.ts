@@ -5,6 +5,9 @@ import { AdminIndexComponent } from './views/admin/index.component';
 import { DivisionIndexComponent } from './views/admin/division/index.component';
 import { DivisionAgregarComponent } from './views/admin/division/agregar.component';
 import { DivisionEditComponent } from './views/admin/division/edit.component';
+import { CarreraIndexComponent } from './views/admin/carrera/index.component';
+import { CarreraAgregarComponent } from './views/admin/carrera/agregar.component';
+import { CarreraEditComponent } from './views/admin/carrera/edit.component';
 
 export const routes: Routes = [
   { path: '', component: IndexComponent, title: 'Inicio' },
@@ -14,6 +17,9 @@ export const routes: Routes = [
   { path: 'admin/division', component: DivisionIndexComponent, title: 'Divisiones' },
   { path: 'admin/division/agregar', component: DivisionAgregarComponent, title: 'Agregar división' },
   { path: 'admin/division/editar/:id', component: DivisionEditComponent, title: 'Editar división' },
+  { path: 'admin/carrera', component: CarreraIndexComponent, title: 'Carreras' },
+  { path: 'admin/carrera/agregar', component: CarreraAgregarComponent, title: 'Agregar carrera' },
+  { path: 'admin/carrera/editar/:id', component: CarreraEditComponent, title: 'Editar carrera' },
 
   { path: '**', redirectTo: '' }
 ];
