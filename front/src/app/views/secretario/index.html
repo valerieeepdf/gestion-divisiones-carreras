@@ -1,0 +1,50 @@
+<a routerLink="/" class="volver">← Inicio</a>
+
+<h1>Secretario</h1>
+<p class="nota">Aprueba o rechaza las divisiones. Solo las divisiones aprobadas se publican en la página de inicio.</p>
+
+@if (mensaje()) {
+  <p class="aviso aviso-ok" role="status">{{ mensaje() }}</p>
+}
+@if (error()) {
+  <p class="aviso aviso-error" role="alert">{{ error() }}</p>
+}
+
+@if (cargando()) {
+  <p class="nota">Cargando divisiones...</p>
+} @else if (divisiones().length === 0) {
+  <p class="nota">No hay divisiones registradas.</p>
+} @else {
+  <table class="tabla">
+    <thead>
+      <tr>
+        <th>División</th>
+        <th>Descripción</th>
+        <th>Estado</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (d of divisiones(); track d.id) {
+        <tr>
+          <td>{{ d.nombre }}</td>
+          <td class="descripcion">{{ d.descripcion || '—' }}</td>
+          <td><span class="estado estado-{{ d.estado }}">{{ d.estado }}</span></td>
+          <td>
+            <div class="acciones">
+              @for (estado of opciones(d); track estado) {
+                <button type="button" class="boton"
+                        [class.boton-exito]="estado === 'APROBADO'"
+                        [class.boton-peligro]="estado === 'RECHAZADO'"
+                        [class.boton-secundario]="estado === 'PENDIENTE'"
+                        (click)="cambiarEstado(d, estado)">
+                  {{ textoAccion(estado) }}
+                </button>
+              }
+            </div>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+}
