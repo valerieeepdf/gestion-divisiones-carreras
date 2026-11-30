@@ -1,0 +1,24 @@
+<a routerLink="/admin/division" class="volver">← Divisiones</a>
+
+<div class="panel">
+  <h1>Agregar división</h1>
+  <p class="nota">La división se registra con estado PENDIENTE hasta que el secretario la apruebe.</p>
+
+  @if (error()) {
+    <p class="aviso aviso-error" role="alert">{{ error() }}</p>
+  }
+
+  <form class="formulario" (ngSubmit)="guardar()">
+    <label for="nombre">Nombre de la división:</label>
+    <input id="nombre" name="nombre" type="text" maxlength="100" required
+           placeholder="Nombre de la división" [(ngModel)]="nombre">
+
+    <label for="descripcion">Descripción (opcional):</label>
+    <textarea id="descripcion" name="descripcion" maxlength="500" [(ngModel)]="descripcion"></textarea>
+
+    <div class="acciones">
+      <button type="submit" class="boton" [disabled]="guardando() || !nombre.trim()">Agregar división</button>
+      <a class="boton boton-secundario" routerLink="/admin/division">Cancelar</a>
+    </div>
+  </form>
+</div>

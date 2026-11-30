@@ -1,8 +1,19 @@
 import { Routes } from '@angular/router';
 
 import { IndexComponent } from './views/index.component';
+import { AdminIndexComponent } from './views/admin/index.component';
+import { DivisionIndexComponent } from './views/admin/division/index.component';
+import { DivisionAgregarComponent } from './views/admin/division/agregar.component';
+import { DivisionEditComponent } from './views/admin/division/edit.component';
 
 export const routes: Routes = [
   { path: '', component: IndexComponent, title: 'Inicio' },
+
+  // Administrador
+  { path: 'admin', component: AdminIndexComponent, title: 'Administrador' },
+  { path: 'admin/division', component: DivisionIndexComponent, title: 'Divisiones' },
+  { path: 'admin/division/agregar', component: DivisionAgregarComponent, title: 'Agregar división' },
+  { path: 'admin/division/editar/:id', component: DivisionEditComponent, title: 'Editar división' },
+
   { path: '**', redirectTo: '' }
 ];

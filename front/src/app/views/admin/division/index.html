@@ -1,0 +1,47 @@
+<a routerLink="/admin" class="volver">← Administrador</a>
+
+<div class="titulo-vista">
+  <h1>Divisiones</h1>
+  <a class="boton" routerLink="/admin/division/agregar">+ Agregar división</a>
+</div>
+
+@if (mensaje()) {
+  <p class="aviso aviso-ok" role="status">{{ mensaje() }}</p>
+}
+@if (error()) {
+  <p class="aviso aviso-error" role="alert">{{ error() }}</p>
+}
+
+@if (cargando()) {
+  <p class="nota">Cargando divisiones...</p>
+} @else if (divisiones().length === 0) {
+  <p class="nota">No hay divisiones registradas.</p>
+} @else {
+  <table class="tabla">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Descripción</th>
+        <th>Estado</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (d of divisiones(); track d.id) {
+        <tr>
+          <td>{{ d.id }}</td>
+          <td>{{ d.nombre }}</td>
+          <td class="descripcion">{{ d.descripcion || '—' }}</td>
+          <td><span class="estado estado-{{ d.estado }}">{{ d.estado }}</span></td>
+          <td>
+            <div class="acciones">
+              <a class="boton boton-secundario" [routerLink]="['/admin/division/editar', d.id]">Editar</a>
+              <button type="button" class="boton boton-peligro" (click)="eliminar(d)">Eliminar</button>
+            </div>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+}

@@ -1,0 +1,27 @@
+<a routerLink="/admin/division" class="volver">← Divisiones</a>
+
+<div class="panel">
+  <h1>Editar división</h1>
+  <p class="nota">Al guardar los cambios, la división regresa a estado PENDIENTE para volver a ser aprobada.</p>
+
+  @if (error()) {
+    <p class="aviso aviso-error" role="alert">{{ error() }}</p>
+  }
+
+  @if (cargando()) {
+    <p class="nota">Cargando división...</p>
+  } @else {
+    <form class="formulario" (ngSubmit)="guardar()">
+      <label for="nombre">Nombre de la división:</label>
+      <input id="nombre" name="nombre" type="text" maxlength="100" required [(ngModel)]="nombre">
+
+      <label for="descripcion">Descripción (opcional):</label>
+      <textarea id="descripcion" name="descripcion" maxlength="500" [(ngModel)]="descripcion"></textarea>
+
+      <div class="acciones">
+        <button type="submit" class="boton" [disabled]="guardando() || !nombre.trim()">Guardar cambios</button>
+        <a class="boton boton-secundario" routerLink="/admin/division">Cancelar</a>
+      </div>
+    </form>
+  }
+</div>
