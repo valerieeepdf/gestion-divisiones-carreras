@@ -1,0 +1,17 @@
+.encabezado {
+  background: var(--primario);
+  padding: 1rem 2rem;
+}
+
+.marca {
+  color: #fff;
+  font-size: 1.25rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.contenido {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
