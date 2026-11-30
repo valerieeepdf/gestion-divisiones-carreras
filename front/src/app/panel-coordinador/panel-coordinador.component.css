@@ -1,0 +1,29 @@
+hr {
+  margin: 1.5rem 0;
+  border: none;
+  border-top: 1px solid var(--borde);
+}
+
+h2 {
+  font-size: 1.2rem;
+  color: var(--primario);
+}
+
+.agregar {
+  margin-bottom: 0.5rem;
+}
+
+.visibilidad {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  background: var(--exito-claro);
+  color: var(--exito);
+}
+
+.visibilidad.oculta {
+  background: #eceff3;
+  color: var(--texto-suave);
+}
