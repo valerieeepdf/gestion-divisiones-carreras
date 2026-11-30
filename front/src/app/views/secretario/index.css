@@ -1,0 +1,8 @@
+h1 {
+  margin-bottom: 0.25rem;
+}
+
+.descripcion {
+  max-width: 360px;
+  color: var(--texto-suave);
+}
