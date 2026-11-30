@@ -1,0 +1,27 @@
+.descripcion {
+  margin-top: 0.2rem;
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+}
+
+.visibilidad {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  background: var(--exito-claro);
+  color: var(--exito);
+}
+
+.visibilidad.oculta {
+  background: #eceff3;
+  color: var(--texto-suave);
+}
+
+.casilla {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 400 !important;
+}
