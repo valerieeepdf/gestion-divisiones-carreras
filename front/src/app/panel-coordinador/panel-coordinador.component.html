@@ -1,0 +1,81 @@
+<a routerLink="/admin" class="volver">← Administrador</a>
+
+<div class="panel">
+  <h1>Panel de Coordinador</h1>
+
+  @if (mensaje()) {
+    <p class="aviso aviso-ok" role="status">{{ mensaje() }}</p>
+  }
+  @if (error()) {
+    <p class="aviso aviso-error" role="alert">{{ error() }}</p>
+  }
+
+  <hr>
+
+  <h2>Agregar carrera</h2>
+
+  @if (!cargando() && divisiones().length === 0) {
+    <p class="nota">
+      No hay divisiones registradas. Primero
+      <a routerLink="/admin/division/agregar">crea una división</a>.
+    </p>
+  }
+
+  <form class="formulario agregar" (ngSubmit)="agregar()">
+    <label for="nuevo-nombre">Nombre de la carrera:</label>
+    <input id="nuevo-nombre" name="nuevoNombre" type="text" maxlength="150"
+           placeholder="Nombre de la carrera" [(ngModel)]="nuevoNombre">
+
+    <label for="nueva-division">División:</label>
+    <select id="nueva-division" name="nuevaDivisionId" [(ngModel)]="nuevaDivisionId">
+      <option [ngValue]="null" disabled>Selecciona una división</option>
+      @for (d of divisiones(); track d.id) {
+        <option [ngValue]="d.id">{{ etiquetaDivision(d) }}</option>
+      }
+    </select>
+
+    <div class="acciones">
+      <button type="submit" class="boton"
+              [disabled]="guardando() || !nuevoNombre.trim() || nuevaDivisionId === null">Agregar carrera</button>
+    </div>
+  </form>
+
+  <hr>
+
+  <h2>Visibilidad de carreras</h2>
+  <p class="nota">Solo las carreras visibles de divisiones aprobadas aparecen en la página de inicio.</p>
+
+  @if (cargando()) {
+    <p class="nota">Cargando carreras...</p>
+  } @else if (carreras().length === 0) {
+    <p class="nota">No hay carreras registradas.</p>
+  } @else {
+    <table class="tabla">
+      <thead>
+        <tr>
+          <th>Carrera</th>
+          <th>División</th>
+          <th>Visible</th>
+          <th>Acción</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (c of carreras(); track c.id) {
+          <tr>
+            <td>{{ c.nombre }}</td>
+            <td>{{ c.divisionNombre }}</td>
+            <td>
+              <span class="visibilidad" [class.oculta]="!c.visible">{{ c.visible ? 'Sí' : 'No' }}</span>
+            </td>
+            <td>
+              <button type="button" class="boton"
+                      [class.boton-secundario]="c.visible" (click)="cambiarVisibilidad(c)">
+                {{ c.visible ? 'Ocultar' : 'Mostrar' }}
+              </button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+</div>

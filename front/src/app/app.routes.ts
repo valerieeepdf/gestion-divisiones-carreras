@@ -8,6 +8,7 @@ import { DivisionEditComponent } from './views/admin/division/edit.component';
 import { CarreraIndexComponent } from './views/admin/carrera/index.component';
 import { CarreraAgregarComponent } from './views/admin/carrera/agregar.component';
 import { CarreraEditComponent } from './views/admin/carrera/edit.component';
+import { PanelCoordinadorComponent } from './panel-coordinador/panel-coordinador.component';
 
 export const routes: Routes = [
   { path: '', component: IndexComponent, title: 'Inicio' },
@@ -20,6 +21,7 @@ export const routes: Routes = [
   { path: 'admin/carrera', component: CarreraIndexComponent, title: 'Carreras' },
   { path: 'admin/carrera/agregar', component: CarreraAgregarComponent, title: 'Agregar carrera' },
   { path: 'admin/carrera/editar/:id', component: CarreraEditComponent, title: 'Editar carrera' },
+  { path: 'admin/coordinador', component: PanelCoordinadorComponent, title: 'Panel de coordinador' },
 
   { path: '**', redirectTo: '' }
 ];
