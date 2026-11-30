@@ -1,0 +1,32 @@
+@if (error()) {
+  <p class="aviso aviso-error" role="alert">{{ error() }}</p>
+}
+
+@if (cargando()) {
+  <p class="nota">Cargando oferta académica...</p>
+} @else if (divisiones().length === 0 && !error()) {
+  <p class="nota">Por el momento no hay divisiones con carreras publicadas.</p>
+} @else {
+  <section class="divisiones">
+    @for (d of divisiones(); track d.id) {
+      <article class="division">
+        <h2>{{ d.nombre }}</h2>
+        @if (d.descripcion) {
+          <p class="nota">{{ d.descripcion }}</p>
+        }
+
+        <h3>Carreras</h3>
+        <ul class="carreras">
+          @for (c of d.carreras; track c.id) {
+            <li>
+              <strong>{{ c.nombre }}</strong>
+              @if (c.descripcion) {
+                <span class="nota">{{ c.descripcion }}</span>
+              }
+            </li>
+          }
+        </ul>
+      </article>
+    }
+  </section>
+}

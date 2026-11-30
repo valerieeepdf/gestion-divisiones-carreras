@@ -10,9 +10,13 @@ import { CarreraAgregarComponent } from './views/admin/carrera/agregar.component
 import { CarreraEditComponent } from './views/admin/carrera/edit.component';
 import { PanelCoordinadorComponent } from './panel-coordinador/panel-coordinador.component';
 import { SecretarioIndexComponent } from './views/secretario/index.component';
+import { UsuarioIndexComponent } from './views/usuario/index.component';
 
 export const routes: Routes = [
   { path: '', component: IndexComponent, title: 'Inicio' },
+
+  // Usuario general
+  { path: 'usuario', component: UsuarioIndexComponent, title: 'Oferta académica' },
 
   // Administrador
   { path: 'admin', component: AdminIndexComponent, title: 'Administrador' },
